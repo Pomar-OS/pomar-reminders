@@ -1,0 +1,17 @@
+# Avisos dos Lembretes (macbook-lembretes-avisos): dorme até o próximo lembrete; notifica com Concluído/Adiar.
+[Unit]
+Description=Avisos dos Lembretes
+PartOf=graphical-session.target
+After=plasma-plasmashell.service
+
+[Service]
+ExecStart=/usr/local/bin/macbook-lembretes-avisos
+Restart=on-failure
+RestartSec=10
+Nice=10
+CPUSchedulingPolicy=idle
+IOSchedulingClass=idle
+MemoryMax=80M
+
+[Install]
+WantedBy=plasma-workspace.target

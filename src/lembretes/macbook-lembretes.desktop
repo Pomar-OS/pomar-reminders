@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Lembretes
+GenericName=Lista de Tarefas
+Comment=Organize tarefas e receba avisos na hora certa
+Exec=macbook-lembretes
+Icon=macbook-lembretes
+Categories=Office;ProjectManagement;Utility;
+Keywords=lembretes;tarefas;afazeres;todo;lista;reminders;
+StartupWMClass=macbook-lembretes
+StartupNotify=true
