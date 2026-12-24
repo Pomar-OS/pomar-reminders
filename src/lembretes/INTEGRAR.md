@@ -60,7 +60,7 @@ def textos_lembretes(notif):
 # concluir o i-ésimo: LOJA.concluir(LOJA.pendentes()[i]['id']);  novo: LOJA.adicionar(texto)
 ```
 
-## 3. Dock e Colheita (não editei)
+## 3. Dock e Apps (não editei)
 
 Proposta de posição na Dock, como no macOS (Calendário, Contatos, **Lembretes, Notas**, depois Música): em
 `70-usuario.sh`, na linha `for a in arquivos macbook-launchpad ...`, logo depois de `macbook-fotos`:
@@ -70,7 +70,7 @@ Proposta de posição na Dock, como no macOS (Calendário, Contatos, **Lembretes
 ```
 
 `macos/launchpad.py`, lista `PRIMEIRA`: acrescentar `'macbook-lembretes.desktop'` e `'macbook-notas.desktop'`
-perto de Fotos. (Os .desktop já aparecem na Colheita sozinhos; testado na VM.)
+perto de Fotos. (Os .desktop já aparecem nos Apps sozinhos; testado na VM.)
 
 ## 4. Testes (85-testes.sh)
 
