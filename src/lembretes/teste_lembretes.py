@@ -255,6 +255,28 @@ def main():
         del os.environ['POMAR_LEMBRETES_LIB']
 
     @caso
+    def enter_de_verdade_no_campo_nao_derruba():
+        """Enter pelo teclado no "Adicionar Lembrete": a lista é refeita dentro do keyPressEvent do próprio campo.
+        Se o campo antigo for apagado na hora, o QLineEdit continua o evento num objeto morto (SIGSEGV)."""
+        from PyQt5.QtCore import Qt
+        from PyQt5.QtTest import QTest
+        L = carregar('lembretes_app', APP)
+        shutil.rmtree(D.dir_dados(), ignore_errors=True)
+        j = L.Janela(D.Loja())
+        j.resize(900, 600)
+        j.show()
+        j.nova_lista({'nome': 'Casa', 'cor': 'azul', 'icone': 'lista'})
+        for n in range(3):
+            campo = j.nova.campo
+            campo.setFocus()
+            QTest.keyClicks(campo, f'Regar o pomar {n}')
+            QTest.keyClick(campo, Qt.Key_Return)
+            app.processEvents()
+        assert [l['titulo'] for l in j.loja.filtrar(j.chave)] == [f'Regar o pomar {n}' for n in range(3)], \
+            j.loja.filtrar(j.chave)
+        j.close()
+
+    @caso
     def janela_adiciona_conclui_e_lista():
         L = carregar('lembretes_app', APP)
         shutil.rmtree(D.dir_dados(), ignore_errors=True)

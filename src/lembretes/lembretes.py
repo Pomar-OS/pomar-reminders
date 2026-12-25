@@ -478,6 +478,18 @@ class Circulo(QWidget):
             self.clicado.emit()
 
 
+def trocar_conteudo(area, w):
+    """QScrollArea.setWidget apaga o conteúdo antigo na hora. Se a troca nasce de um evento de um widget de dentro
+    (Enter num campo, clique num botão ou cartão), o Qt continua tratando o evento num objeto já apagado e o app cai
+    (SIGSEGV). O antigo sai da tela agora e é apagado depois, pelo laço de eventos."""
+    velho = area.takeWidget()
+    area.setWidget(w)
+    if velho is not None:
+        velho.hide()
+        velho.setParent(area)        # takeWidget o deu ao Python; de volta ao Qt, para o deleteLater valer
+        velho.deleteLater()
+
+
 class Campo(QLineEdit):
     """QLineEdit sem moldura, que avisa quando ganha o foco (para selecionar a linha)."""
     focado = pyqtSignal()
@@ -1224,7 +1236,7 @@ class Janela(QMainWindow):
         else:
             self.nova = None
         v.addStretch(1)
-        self.rolagem.setWidget(self.conteudo)
+        trocar_conteudo(self.rolagem, self.conteudo)
         self.rolagem.verticalScrollBar().setValue(barra)
         self.lateral.atualizar()
         if self.atual in self.linhas:
