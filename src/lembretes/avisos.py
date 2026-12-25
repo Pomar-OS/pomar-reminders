@@ -15,6 +15,10 @@ for _p in (AQUI, '/usr/local/share/pomar/lembretes'):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import lembretes_dados as D           # noqa: E402
+try:
+    import som                        # comum/som.py: sons do sistema (Ajustes ▸ Som)
+except ImportError:
+    som = None
 
 from PyQt5.QtCore import (QCoreApplication, QFileSystemWatcher, QMetaType, QObject, QProcess, QTimer, QVariant,  # noqa
                           pyqtSlot)
@@ -59,6 +63,8 @@ class Avisos(QObject):
 
     def notificar(self, l, chave):
         titulo, corpo = D.texto_aviso(l, chave)
+        if som is not None:     # o som do lembrete (respeita o Não Perturbe)
+            som.tocar('reminder-due', notificacao=True)
         dicas = {'desktop-entry': 'macbook-lembretes', 'category': 'reminder'}
         i = QDBusInterface(SERVICO, CAMINHO, SERVICO, self.bus)
         r = i.callWithArgumentList(QDBus.Block, 'Notify', [
